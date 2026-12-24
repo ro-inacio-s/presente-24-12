@@ -1,0 +1,24 @@
+COLOQUE O ARQUIVO 3D DA MERCEDES GLB 200 NESTA PASTA!
+
+Nome exato do arquivo esperado pelo site:
+  mercedes-glb200.glb
+
+MODELO ESCOLHIDO (o mais fiel entre os gratuitos):
+  "Mercedes GLB AMG" por RADMATTER12 - licença CC Attribution (grátis, exige crédito)
+  https://sketchfab.com/3d-models/mercedes-glb-amg-8e5418418908427b997e429e02dfafc4
+  434 mil triângulos, ~13,6 MB, sem texturas (só materiais) -> o site pinta de Preto Obsidian.
+  O crédito ao autor já aparece sozinho no rodapé do final do site.
+
+Passo a passo:
+1. Entre na sua conta do Sketchfab (é grátis), abra o link acima e clique em
+   "Download 3D Model" -> escolha o formato "glb".
+2. (Recomendado para o iPhone carregar rápido no 4G/5G)
+   Abra https://gltf.report/ no navegador, arraste o .glb baixado,
+   abra a aba "Script", deixe o script de exemplo com draco() e clique em "Run",
+   depois em "Export". O arquivo cai de ~13,6 MB para uns 2-4 MB.
+3. Renomeie para: mercedes-glb200.glb
+4. Coloque nesta pasta (assets/models/) e recarregue o site.
+
+Observação:
+- Mesmo que o carro baixado venha branco, prata ou vermelho, o site pinta automaticamente a lataria de Preto Obsidian Metálico.
+- Enquanto o arquivo não estiver nesta pasta, o site usa o modelo 3D procedural de reserva.

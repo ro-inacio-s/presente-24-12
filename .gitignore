@@ -1,0 +1,18 @@
+# Só o site vai para o GitHub. Fica só no computador:
+
+# arquivos de trabalho do Blender e modelos originais (pesados, não são usados pelo site)
+assets/models/fonte/
+*.blend
+*.blend1
+/mercedes_glb_amg.glb
+
+# filmes antigos / em renderização e backups
+assets/frames_v1/
+assets/frames_v2/
+assets/frames_v3/
+assets/audio/chill-the-smiths-antiga.mp3
+
+# configurações locais
+.claude/
+.mcp.json
+iniciar-servidor.ps1

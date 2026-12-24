@@ -1,0 +1,1620 @@
+/* ==========================================================================
+   MERCEDES-BENZ GLB 200 · EXPERIÊNCIA POÉTICA (HIPER-OTIMIZADA IPHONE 15+)
+   Estética "noite estrelada": azul-noite + branco + azul acinzentado apagado (serifa editorial)
+   ========================================================================== */
+
+:root {
+  /* Fundos: preto ônix com subtom verde-floresta para não "engolir" o carro preto */
+  --bg-obsidian: #050a13;
+  --bg-deep-forest: #0b1828;
+
+  /* Verdes sofisticados que conversam com preto metálico (estilo British Racing / Emerald) */
+  --emerald-dark: #15293f;
+  --emerald-core: #3a5a7a;
+  --emerald-glow: #e3ebf4;
+  --sage-soft: #aebdcc;
+  --sage-line: rgba(190, 205, 222, 0.18);
+
+  /* Tipografia de alto contraste confortável em telas Super Retina XDR OLED */
+  --ivory-ink: #f4f1ea;
+  --champagne-muted: #c2bdb1;
+  --glass-bg: rgba(8, 15, 27, 0.58);
+  --glass-bg-strong: rgba(7, 13, 24, 0.78);
+
+  /* Áreas seguras nativas do iPhone 15 / 16 / 17 (Dynamic Island + barra Home) */
+  --safe-top: env(safe-area-inset-top, 14px);
+  --safe-bottom: env(safe-area-inset-bottom, 20px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Fontes */
+  --font-serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Reset limpo e comportamento nativo iOS */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Evita bounce exagerado sem quebrar o scroll suave nativo do iOS */
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100svh;
+  background: radial-gradient(circle at 50% 34%, var(--bg-deep-forest) 0%, var(--bg-obsidian) 72%);
+  overflow-x: hidden;
+  /* Durante a leitura, garante que o dedo sempre role a página suavemente */
+  touch-action: pan-y;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* Quando o Modo 360° está ativo, escondemos o poema para foco total no carro */
+body.is-orbit-mode {
+  overflow: hidden;
+  touch-action: none;
+}
+
+body.is-orbit-mode .story-scroll,
+body.is-orbit-mode .scroll-rail {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.is-orbit-mode .canvas-stage {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. PRELOADER / TELA DE ABERTURA CINEMATOGRÁFICA
+   ========================================================================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--safe-top) + 24px) 26px calc(var(--safe-bottom) + 24px);
+  /* Céu de noite: azul-petróleo profundo que escurece para o alto */
+  background:
+    radial-gradient(120% 70% at 50% 8%, #123a5a 0%, rgba(18, 58, 90, 0) 72%),
+    linear-gradient(180deg, #0a2238 0%, #0f2f4a 50%, #10324a 78%, #0d2638 100%);
+  overflow: hidden;
+}
+
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Brilho quente no horizonte, como luzes acesas lá embaixo */
+.intro-horizon {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 34%;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 46% at 30% 88%, rgba(255, 190, 90, 0.5), transparent 72%),
+    radial-gradient(30% 40% at 74% 92%, rgba(255, 150, 60, 0.4), transparent 72%),
+    radial-gradient(70% 60% at 50% 100%, rgba(214, 226, 240, 0.32), transparent 78%);
+  filter: blur(10px);
+  animation: horizonBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes horizonBreath {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+.intro-nav {
+  position: absolute;
+  top: calc(var(--safe-top) + 18px);
+  left: 24px;
+  right: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  opacity: 0;
+  animation: introIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.intro-wordmark {
+  font-family: 'Instrument Serif', var(--font-serif);
+  font-size: 1.35rem;
+  color: #f4f6f8;
+  letter-spacing: -0.01em;
+}
+
+.intro-wordmark sup {
+  font-family: var(--font-sans);
+  font-size: 0.5rem;
+  margin-left: 1px;
+  vertical-align: super;
+  opacity: 0.8;
+}
+
+.intro-date {
+  margin-left: auto; /* fica no canto direito mesmo sozinha */
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(220, 230, 240, 0.6);
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Os itens da abertura sobem um a um */
+.intro-content > * {
+  opacity: 0;
+  translate: 0 14px;
+  animation: introIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.intro-content > :nth-child(1) { animation-delay: 0.15s; }
+.intro-content > :nth-child(2) { animation-delay: 0.35s; }
+.intro-content > :nth-child(3) { animation-delay: 0.6s; }
+.intro-content > :nth-child(4) { animation-delay: 0.8s; }
+.intro-content > :nth-child(5) { animation-delay: 0.95s; }
+
+@keyframes introIn {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-content > * {
+    animation: none;
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Título no estilo editorial: serifa grande, palavras fortes em branco e o resto apagado */
+.intro-title {
+  font-family: 'Instrument Serif', var(--font-serif);
+  font-size: clamp(2.9rem, 12.5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #f6f7f9;
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(4, 12, 22, 0.6);
+}
+
+.intro-title .t-dim {
+  color: rgba(170, 186, 204, 0.72);
+}
+
+.intro-subtitle {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(214, 224, 234, 0.72);
+  max-width: 300px;
+}
+.loader-status {
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.loader-bar-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(220, 232, 244, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  width: 12%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(220, 232, 244, 0.4), #f4f6f8);
+  transition: width 0.35s ease;
+}
+
+.loader-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(214, 224, 234, 0.55);
+}
+
+/* Botão principal luxuoso */
+.btn-primary {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px; /* Alvo mínimo confortável no iPhone */
+  padding: 0 34px;
+  border-radius: 999px;
+  /* Pílula de vidro fina: quase transparente, só o contorno e um brilho no topo */
+  border: 1px solid rgba(220, 232, 244, 0.28);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f4f6f8;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 30px rgba(2, 8, 16, 0.35);
+  transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.btn-primary:hover {
+  border-color: rgba(220, 232, 244, 0.5);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+}
+
+.btn-primary svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+/* ==========================================================================
+   2. PALCO 3D FIXO EM TELA CHEIA
+   ========================================================================== */
+.canvas-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 38%, #0d1c30 0%, #060d18 56%, #04080f 100%);
+}
+
+#car-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 10, 19, 0.62) 0%, rgba(5, 10, 19, 0) 20%, rgba(5, 10, 19, 0.14) 58%, rgba(5, 10, 19, 0.82) 100%);
+}
+
+/* ==========================================================================
+   3. HUD SUPERIOR (DYNAMIC ISLAND SAFE)
+   ========================================================================== */
+.top-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(var(--safe-top) + 10px) calc(var(--safe-right) + 16px) 10px calc(var(--safe-left) + 16px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.top-hud.is-visible {
+  opacity: 1;
+}
+
+.hud-actions {
+  margin-left: auto; /* sem rótulo à esquerda: os botões ficam no canto direito */
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sage-line);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ivory-ink);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.icon-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-pill[aria-pressed='true'] {
+  border-color: rgba(214, 226, 240, 0.55);
+  background: rgba(30, 54, 82, 0.62);
+  color: var(--ivory-ink);
+}
+
+.icon-pill:active {
+  transform: scale(0.94);
+}
+
+/* Barra vertical lateral de progresso */
+.scroll-rail {
+  position: fixed;
+  right: max(10px, var(--safe-right));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 2px;
+  height: 120px;
+  border-radius: 999px;
+  background: rgba(190, 205, 222, 0.14);
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+
+.scroll-rail-progress {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--emerald-glow), var(--sage-soft));
+  border-radius: 999px;
+}
+
+/* Banner do modo 360° */
+.orbit-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--safe-bottom) + 18px);
+  z-index: 40;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 12px 16px;
+  border-radius: 18px;
+  background: var(--glass-bg-strong);
+  border: 1px solid rgba(214, 226, 240, 0.4);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.orbit-hint {
+  font-size: 0.74rem;
+  color: var(--sage-soft);
+  line-height: 1.35;
+}
+
+.btn-chip {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(190, 205, 222, 0.32);
+  background: rgba(58, 90, 122, 0.65);
+  color: var(--ivory-ink);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   4. SEÇÕES DE SCROLLTELLING (POEMA EM CAMADA INFERIOR PARA NÃO TAMPAR O CARRO)
+   ========================================================================== */
+.story-scroll {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  transition: opacity 0.4s ease;
+}
+
+.story-section {
+  /* Cada seção usa 100svh (altura estável no Safari iOS) com margem extra para ritmo cinematográfico */
+  min-height: 108svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: calc(var(--safe-top) + 74px) 18px calc(var(--safe-bottom) + 54px);
+  pointer-events: none;
+}
+
+.story-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 440px;
+  padding: 24px 22px 26px;
+  border-radius: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--sage-line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(244, 241, 234, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Linha de brilho esmeralda ultra-sutil no topo do card */
+.story-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 226, 240, 0.75), transparent);
+}
+
+.card-kicker {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage-soft);
+  margin-bottom: 10px;
+}
+
+/* ---------- Hero: título de abertura direto sobre o carro, sem caixa ---------- */
+.hero-section {
+  min-height: 100svh;
+  padding-bottom: calc(var(--safe-bottom) + 64px);
+}
+
+.hero-block {
+  width: 100%;
+  max-width: 440px;
+  padding: 0 6px;
+}
+
+.hero-kicker {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--emerald-glow);
+  margin-bottom: 14px;
+}
+
+.hero-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(3.4rem, 15.5vw, 5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: var(--ivory-ink);
+  margin-bottom: 18px;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.55);
+}
+
+.hero-heading .hw {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-heading .hw--em {
+  display: block;
+  padding-left: 0.9em;
+  font-style: italic;
+  color: var(--sage-soft);
+}
+
+.hero-heading .ch {
+  display: inline-block;
+}
+
+.hero-lead {
+  max-width: 300px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--champagne-muted);
+}
+
+.scroll-cue {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.64rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage-soft);
+}
+
+/* Trilho vertical com uma luz descendo: convida a rolar */
+.scroll-cue-track {
+  position: relative;
+  width: 1px;
+  height: 38px;
+  overflow: hidden;
+  background: rgba(190, 205, 222, 0.2);
+}
+
+.scroll-cue-track i {
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, var(--emerald-glow));
+  animation: cueDrop 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes cueDrop {
+  to {
+    top: 100%;
+  }
+}
+
+/* ---------- Leitura do poema: texto editorial direto sobre a cena ---------- */
+.reading-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  background: linear-gradient(
+    to top,
+    rgba(4, 8, 15, 0.92) 0%,
+    rgba(4, 8, 15, 0.74) 24%,
+    rgba(4, 8, 15, 0.46) 52%,
+    rgba(4, 8, 15, 0.34) 100%
+  );
+}
+
+body.is-reading .reading-scrim {
+  opacity: 1;
+}
+
+/* Luz quente de película (light leak) que respira devagar no alto do quadro */
+.light-leak {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 2.5s ease;
+  background:
+    radial-gradient(38% 30% at 82% 14%, rgba(255, 176, 120, 0.55), transparent 70%),
+    radial-gradient(30% 26% at 12% 6%, rgba(255, 140, 150, 0.32), transparent 70%),
+    radial-gradient(46% 36% at 70% 92%, rgba(120, 210, 170, 0.14), transparent 70%);
+  animation: leakDrift 16s ease-in-out infinite alternate;
+}
+
+body.is-reading .light-leak {
+  opacity: 0.38;
+}
+
+@keyframes leakDrift {
+  0% { translate: 0 0; scale: 1; }
+  50% { translate: -4% 3%; scale: 1.08; }
+  100% { translate: 3% -2%; scale: 1.02; }
+}
+
+/* Grão de cinema: textura fina que tira o aspecto "digital" */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 27;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 0.9s steps(4) infinite;
+}
+
+@keyframes grainShift {
+  0% { translate: 0 0; }
+  25% { translate: -6% 4%; }
+  50% { translate: 5% -3%; }
+  75% { translate: -3% -6%; }
+  100% { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .light-leak {
+    animation: none;
+  }
+}
+
+.poem-block {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 440px;
+  padding: 0 8px 0 6px;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* Sombra macia, sem borda, que acompanha o texto: legível mesmo sobre o farol aceso */
+.poem-block::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -56px -48px;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(4, 8, 15, 0.78) 0%,
+    rgba(4, 8, 15, 0.62) 55%,
+    rgba(4, 8, 15, 0) 100%
+  );
+}
+
+/* ---------- Palco fixo: o poema se escreve sempre no mesmo canto da tela ---------- */
+.poem-runway {
+  width: 100%;
+  pointer-events: none;
+}
+
+.poem-stage {
+  position: fixed;
+  z-index: 12;
+  left: calc(var(--safe-left) + 22px);
+  right: calc(var(--safe-right) + 30px);
+  bottom: calc(var(--safe-bottom) + 64px);
+  height: 60svh;
+  max-width: 420px;
+  pointer-events: none;
+}
+
+body.is-orbit-mode .poem-stage {
+  visibility: hidden !important;
+}
+
+.stanza {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  visibility: hidden;
+  isolation: isolate;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* Sombra macia sem borda atrás da estrofe: legível até sobre o farol aceso */
+.stanza::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -60px -52px -40px;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgba(4, 8, 15, 0.78) 0%,
+    rgba(4, 8, 15, 0.6) 55%,
+    rgba(4, 8, 15, 0) 100%
+  );
+}
+
+.stanza .poem-line {
+  font-size: clamp(1.32rem, 5.7vw, 1.6rem);
+  line-height: 1.34;
+}
+
+.stanza .poem-line--em {
+  font-size: clamp(1.5rem, 6.6vw, 1.85rem);
+}
+
+/* No verso da música o álbum aparece no alto da tela */
+.poem-stage .music-moment {
+  position: fixed;
+  top: calc(var(--safe-top) + 64px);
+  left: 0;
+  right: 0;
+}
+
+.poem-stage .album-card {
+  visibility: hidden;
+}
+
+/* Luzinhas de Natal / confete: acima do carro, abaixo do texto do poema */
+.fx-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 11;
+  pointer-events: none;
+}
+
+/* "continue deslizando": aparece só se ela parar no meio do poema */
+.idle-hint {
+  position: fixed;
+  z-index: 26;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 46px);
+  translate: -50% 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(190, 205, 222, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease, translate 0.8s ease;
+}
+
+.idle-hint.is-visible {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.idle-hint i {
+  width: 9px;
+  height: 9px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  rotate: 45deg;
+  animation: hintNudge 1.6s ease-in-out infinite;
+}
+
+@keyframes hintNudge {
+  0%, 100% { translate: 0 -2px; opacity: 0.5; }
+  50% { translate: 0 3px; opacity: 1; }
+}
+
+/* Corte para o "Ler de novo" */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #03060c;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.veil.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-read-again {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--sage-soft);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.btn-read-again svg {
+  width: 15px;
+  height: 15px;
+}
+
+.stanza-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--sage-soft);
+}
+
+.stanza-num {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0;
+  color: var(--emerald-glow);
+}
+
+.stanza-of {
+  margin-left: -8px;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: rgba(190, 205, 222, 0.5);
+}
+
+.stanza-rule {
+  flex: 0 0 28px;
+  height: 1px;
+  align-self: center;
+  background: linear-gradient(90deg, var(--emerald-glow), transparent);
+}
+
+.stanza-kicker {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.poem-stanza-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 8.4vw, 2.4rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--ivory-ink);
+  margin-bottom: 14px;
+}
+
+.poem-verses {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(190, 205, 222, 0.16);
+}
+
+.poem-line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 5.2vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.36;
+  color: var(--ivory-ink);
+  letter-spacing: 0.003em;
+  /* Quebra os versos longos em duas linhas parecidas, sem palavra sozinha embaixo */
+  text-wrap: balance;
+}
+
+.poem-line .w {
+  display: inline-block;
+}
+
+/* Versos-chave: um pouco maiores, em itálico verde-sálvia */
+.poem-line--em {
+  margin: 4px 0;
+  font-size: clamp(1.36rem, 6vw, 1.66rem);
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(214, 226, 240, 0.35), 0 1px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* Assinatura no fim do poema */
+.poem-closing {
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.6rem, 7vw, 2rem);
+  color: var(--sage-soft);
+  text-align: right;
+}
+
+.poem-closing::after {
+  content: none;
+  font-style: normal;
+  font-size: 0.7em;
+  color: var(--emerald-glow);
+}
+
+/* ==========================================================================
+   VERSO DA MÚSICA: a página para, o álbum sobe, o carro escurece ao fundo
+   ========================================================================== */
+.music-section {
+  position: relative;
+  /* Fica parada na tela: precisa caber inteira, acima da faixa "tocando agora" */
+  min-height: 100svh;
+  padding-bottom: calc(var(--safe-bottom) + 66px);
+}
+
+.music-moment {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--safe-top) + 84px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 18px;
+}
+
+.album-card {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(9, 13, 21, 0.72);
+  border: 1px solid rgba(244, 241, 234, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.album-art {
+  position: relative;
+  flex: 0 0 118px;
+  height: 118px;
+}
+
+.album-art-fallback,
+.album-cover-img {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.album-art-fallback {
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.35), transparent 42%),
+    linear-gradient(135deg, #2b1d3f 0%, #6b4a8c 48%, #d7b4c9 100%);
+}
+
+.album-art-fallback span {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Vinil saindo de trás da capa, girando */
+.album-vinyl {
+  position: absolute;
+  z-index: 1;
+  top: 6px;
+  left: 26px;
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #d8d2c4 0 9%, #111 10% 14%, transparent 15%),
+    repeating-radial-gradient(circle, #121212 0 2px, #1d1d1d 2px 3px);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-music-moment .album-vinyl {
+  transform: translateX(34px);
+  animation: vinyl-spin 2.4s linear infinite;
+}
+
+@keyframes vinyl-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+.album-meta {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 30px;
+}
+
+.album-kicker {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--emerald-glow);
+}
+
+.album-track {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ivory-ink);
+}
+
+.album-artist {
+  font-size: 0.8rem;
+  color: var(--champagne-muted);
+}
+
+.album-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  margin-top: 8px;
+}
+
+.album-eq i {
+  width: 3px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--emerald-glow);
+}
+
+body.is-music-moment .album-eq i {
+  animation: eq-bounce 0.9s ease-in-out infinite alternate;
+}
+.album-eq i:nth-child(2) { animation-delay: -0.3s; }
+.album-eq i:nth-child(3) { animation-delay: -0.6s; }
+.album-eq i:nth-child(4) { animation-delay: -0.15s; }
+.album-eq i:nth-child(5) { animation-delay: -0.45s; }
+.album-eq i:nth-child(6) { animation-delay: -0.75s; }
+
+@keyframes eq-bounce {
+  from {
+    height: 20%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+.album-progress {
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: rgba(244, 241, 234, 0.14);
+  overflow: hidden;
+}
+
+.album-progress span {
+  display: block;
+  height: 100%;
+  background: var(--ivory-ink);
+  transform: scaleX(0.04);
+  transform-origin: left;
+}
+
+/* Carro escurece e desfoca enquanto o álbum está na tela */
+.canvas-stage {
+  transition: filter 1.2s ease;
+}
+
+body.is-music-moment .canvas-stage {
+  filter: brightness(0.42) blur(3px) saturate(0.8);
+}
+
+.poem-note {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(190, 205, 222, 0.14);
+  font-size: 0.76rem;
+  color: var(--champagne-muted);
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   5. ATO FINAL & SURPRESA ("RESENHA DOS AMIGOS PT. 2")
+   ========================================================================== */
+.story-card--finale {
+  text-align: center;
+  border-color: rgba(214, 226, 240, 0.34);
+  background: linear-gradient(180deg, rgba(12, 24, 42, 0.76), rgba(6, 10, 19, 0.84));
+}
+
+.finale-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 7.2vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.finale-message {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--champagne-muted);
+  margin-bottom: 20px;
+}
+
+.btn-resenha {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(190, 205, 222, 0.45);
+  background: linear-gradient(135deg, #2c4a68 0%, #132639 100%);
+  color: var(--ivory-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(58, 90, 122, 0.42);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-resenha:active {
+  transform: scale(0.97);
+}
+
+.btn-resenha.is-party {
+  background: linear-gradient(135deg, #3c6288 0%, #1d3650 100%);
+  box-shadow: 0 0 36px rgba(214, 226, 240, 0.55);
+}
+
+.resenha-reveal {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(190, 205, 222, 0.18);
+  animation: fadeSlideUp 0.55s ease forwards;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.resenha-joke {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  line-height: 1.45;
+  color: var(--ivory-ink);
+  margin-bottom: 16px;
+}
+
+.finale-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-secondary,
+.btn-ghost {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-secondary {
+  border: 1px solid rgba(190, 205, 222, 0.34);
+  background: rgba(190, 205, 222, 0.14);
+  color: var(--ivory-ink);
+}
+
+.btn-ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sage-soft);
+}
+
+.finale-signature {
+  margin-top: 20px;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: rgba(190, 205, 222, 0.75);
+}
+
+.model-credit {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.6rem;
+  letter-spacing: 0.02em;
+  color: rgba(190, 205, 222, 0.42);
+}
+
+/* ==========================================================================
+   6. INDICADOR DISCRETO DE MÚSICA TOCANDO (NOW PLAYING)
+   ========================================================================== */
+.now-playing {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--safe-bottom) + 10px);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(6, 12, 22, 0.7);
+  border: 1px solid rgba(190, 205, 222, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--sage-soft);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.eq-bars span {
+  width: 2px;
+  background: var(--emerald-glow);
+  border-radius: 2px;
+  animation: eqBounce 1s ease-in-out infinite;
+}
+
+.eq-bars span:nth-child(1) {
+  height: 5px;
+  animation-delay: 0s;
+}
+.eq-bars span:nth-child(2) {
+  height: 10px;
+  animation-delay: 0.2s;
+}
+.eq-bars span:nth-child(3) {
+  height: 7px;
+  animation-delay: 0.4s;
+}
+
+.now-playing.is-muted .eq-bars span {
+  animation: none;
+  height: 3px;
+  opacity: 0.4;
+}
+
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   7. ADAPTAÇÃO PARA TELAS MAIORES (TABLET / DESKTOP PARA VOCÊ TESTAR NO PC)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .story-section {
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 7vw;
+    padding-right: 7vw;
+  }
+
+  .story-section:nth-child(even) {
+    align-items: flex-end;
+  }
+
+  .finale-section {
+    align-items: center !important;
+    justify-content: flex-end;
+  }
+
+  .story-card {
+    max-width: 460px;
+    padding: 30px 28px;
+  }
+
+  .poem-stage {
+    left: 7vw;
+    bottom: 9vh;
+  }
+}
+
+
+/* ==========================================================================
+   CAMADA FINAL · ESTÉTICA "NOITE ESTRELADA" EM TODO O SITE
+   Serifa editorial grande, palavras fortes em branco misturadas com palavras
+   num azul apagado, botões em pílula de vidro fina e cartões de vidro escuro.
+   ========================================================================== */
+body {
+  background: linear-gradient(180deg, #0a2238 0%, #0b1a2c 60%, #070f1c 100%);
+}
+
+.t-dim {
+  color: rgba(170, 186, 204, 0.72);
+}
+
+/* Rótulos pequenos: sans fina, sem caixa-alta gritando */
+.hero-kicker,
+.card-kicker,
+.scroll-cue {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  color: rgba(214, 224, 234, 0.7);
+}
+
+.hero-kicker::first-letter,
+.card-kicker::first-letter {
+  text-transform: uppercase;
+}
+
+/* Poema: serifa editorial, versos-chave em branco forte (sem itálico), o resto apagado */
+.poem-line {
+  font-weight: 400;
+  font-size: clamp(1.34rem, 5.9vw, 1.62rem);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+.poem-line--em {
+  font-style: normal;
+  font-size: clamp(1.5rem, 6.7vw, 1.86rem);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 26px rgba(200, 222, 255, 0.28), 0 1px 18px rgba(0, 0, 0, 0.7);
+}
+
+.poem-verses {
+  border-left-color: rgba(220, 232, 244, 0.12);
+}
+
+.poem-closing {
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+/* Cartões: vidro escuro com brilho fino no topo */
+.story-card,
+.story-card--finale,
+.album-card {
+  border-radius: 28px;
+  border: 1px solid rgba(220, 232, 244, 0.14);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+    rgba(7, 15, 28, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 60px rgba(1, 6, 14, 0.5);
+}
+
+.story-card::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+}
+
+.finale-title {
+  font-weight: 400;
+  font-size: clamp(2.5rem, 11vw, 3.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #f6f7f9;
+  margin-bottom: 14px;
+}
+
+.album-track {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Botões: todos viram pílulas de vidro finas, como o "Begin Journey" da referência */
+.btn-resenha,
+.btn-secondary,
+.btn-chip,
+.icon-pill {
+  border-radius: 999px;
+  border: 1px solid rgba(220, 232, 244, 0.28);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f4f6f8;
+  font-weight: 400;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 30px rgba(2, 8, 16, 0.35);
+}
+
+.btn-resenha.is-party {
+  background: linear-gradient(180deg, rgba(160, 200, 255, 0.28), rgba(120, 165, 255, 0.1));
+  box-shadow: 0 0 36px rgba(150, 190, 255, 0.5);
+}
+
+.btn-ghost,
+.btn-read-again {
+  border-radius: 999px;
+  color: rgba(214, 224, 234, 0.72);
+  font-weight: 400;
+}
+
+.icon-pill[aria-pressed='true'] {
+  border-color: rgba(220, 232, 244, 0.5);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+}
+
+.now-playing {
+  border-color: rgba(220, 232, 244, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)), rgba(6, 12, 22, 0.6);
+  color: rgba(214, 224, 234, 0.8);
+}
+
+.eq-bars span,
+.scroll-rail-progress {
+  background: #e8eef5;
+}
+/* ---------- Final: céu estrelado + lírio branco 3D ---------- */
+.night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 5; /* acima do filme do carro, abaixo do texto e das partículas */
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 8%, #123a5a 0%, rgba(18, 58, 90, 0) 72%),
+    linear-gradient(180deg, #0a2238 0%, #0f2f4a 50%, #10324a 78%, #0d2638 100%);
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Halo de luar atrás da flor */
+.lily-glow {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--safe-top) + 30svh);
+  width: 120vw;
+  max-width: 720px;
+  height: 56svh;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(225, 238, 255, 0.2), rgba(130, 170, 230, 0.08) 55%, transparent 78%);
+  pointer-events: none;
+}
+
+.lily-canvas {
+  position: absolute;
+  left: 0;
+  top: calc(var(--safe-top) + 6px);
+  width: 100%;
+  height: 56svh;
+  pointer-events: auto; /* arrastar para girar o lírio */
+  touch-action: pan-y; /* deslizar para cima/baixo continua rolando a página */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* ---------- Uma cor só para todo o texto (sem palavras em tons diferentes) ---------- */
+.t-dim,
+.intro-title .t-dim {
+  color: inherit;
+}
+.poem-line,
+.poem-line .w,
+.poem-line--em,
+.poem-closing,
+.intro-title,
+.finale-title {
+  color: #f1f4f8;
+}
+/* ---------- Céu estrelado atrás do carro (igual ao da abertura) ---------- */
+.canvas-stage {
+  background:
+    radial-gradient(120% 70% at 50% 8%, #123a5a 0%, rgba(18, 58, 90, 0) 72%),
+    linear-gradient(180deg, #0a2238 0%, #0f2f4a 50%, #10324a 78%, #0d2638 100%);
+  overflow: hidden;
+}
+
+.stage-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#car-canvas {
+  position: relative; /* fica por cima das estrelas */
+}
+
+.stage-vignette {
+  background: linear-gradient(180deg, rgba(5, 10, 19, 0.3) 0%, rgba(5, 10, 19, 0) 20%, rgba(5, 10, 19, 0.1) 58%, rgba(5, 10, 19, 0.7) 100%);
+}
+/* A camada do texto deixa o toque passar (para girar o lírio com o dedo);
+   só botões, links e cartões continuam recebendo toque/clique. */
+.story-scroll {
+  pointer-events: none;
+}
+.story-scroll button,
+.story-scroll a,
+.story-scroll .story-card,
+.story-scroll .album-card {
+  pointer-events: auto;
+}
+/* Linha vazia no poema: um respiro entre dois blocos do mesmo verso */
+.poem-gap {
+  height: 0.75em;
+  margin: 0;
+}

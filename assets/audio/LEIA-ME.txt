@@ -1,0 +1,11 @@
+COLOQUE AS DUAS MÚSICAS (.mp3) NESTA PASTA!
+
+Nomes exatos esperados pelo site:
+1. chill.mp3
+   -> Música calma / romântica que toca durante a leitura do poema.
+
+2. resenha-dos-amigos-pt2.mp3
+   -> Música surpresa que toca no final para ela rir quando clicar em "Ligar o som oficial da Mercedes"!
+
+Dica para iPhone (carregamento rápido no 4G/5G):
+- Prefira arquivos MP3 em 128 kbps ou 192 kbps (ficam leves, com ~3 a 5 MB e qualidade ótima no alto-falante do iPhone).
